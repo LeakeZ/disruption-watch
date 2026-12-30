@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError
@@ -19,6 +19,14 @@ class DisruptionEvent(BaseModel):
     severity: int = Field(ge=1, le=5)
     event_date: date | None = None
     evidence_quote: str = Field(min_length=1)
+
+
+class Article(BaseModel):
+    title: str
+    url: str
+    source: str
+    text: str
+    published: datetime
 
 
 if __name__ == "__main__":
